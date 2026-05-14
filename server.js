@@ -22,6 +22,15 @@ app.get('/', (req, res) => {
   });
 });
 
+app.get('/health', (req, res) => {
+  res.status(200).json({
+    status: 'OK',
+    uptime: process.uptime(),
+    timestamp: new Date(),
+    entorno: NODE_ENV
+  });
+});
+
 app.use('/api/cursos', cursosRoutes);
 
 app.use((req, res) => {
